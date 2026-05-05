@@ -1,0 +1,227 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ========================================
+   CHINESE ARCHITECTURE COLOR THEME
+   Imperial Red | Royal Gold | Jade Green | Ink Black | Porcelain White
+   ======================================== */
+
+:root {
+  /* Primary Colors - Imperial Red */
+  --imperial-red: oklch(0.42 0.18 25);
+  --imperial-red-light: oklch(0.5 0.19 25);
+  --imperial-red-dark: oklch(0.35 0.16 25);
+  
+  /* Accent Colors - Royal Gold */
+  --royal-gold: oklch(0.78 0.14 85);
+  --royal-gold-light: oklch(0.85 0.13 85);
+  --royal-gold-dark: oklch(0.68 0.15 85);
+  
+  /* Secondary Colors - Jade Green */
+  --jade-green: oklch(0.55 0.12 160);
+  --jade-green-light: oklch(0.62 0.13 160);
+  --jade-green-dark: oklch(0.45 0.11 160);
+  
+  /* Background Colors - Ink Black */
+  --ink-black: oklch(0.12 0 0);
+  --ink-black-light: oklch(0.18 0 0);
+  
+  /* Text Colors - Porcelain White */
+  --porcelain-white: oklch(0.97 0.005 90);
+  --porcelain-white-dark: oklch(0.9 0.005 90);
+  
+  /* Semantic mapping */
+  --background: var(--ink-black);
+  --foreground: var(--porcelain-white);
+  --card: var(--ink-black-light);
+  --card-foreground: var(--porcelain-white);
+  --popover: var(--ink-black-light);
+  --popover-foreground: var(--porcelain-white);
+  --primary: var(--royal-gold);
+  --primary-foreground: var(--ink-black);
+  --secondary: var(--imperial-red);
+  --secondary-foreground: var(--porcelain-white);
+  --muted: var(--ink-black-light);
+  --muted-foreground: var(--porcelain-white-dark);
+  --accent: var(--jade-green);
+  --accent-foreground: var(--porcelain-white);
+  --destructive: var(--imperial-red);
+  --destructive-foreground: var(--porcelain-white);
+  --border: var(--royal-gold);
+  --input: var(--ink-black-light);
+  --ring: var(--royal-gold);
+  --radius: 0.5rem;
+  
+  /* Chart colors */
+  --chart-1: var(--imperial-red);
+  --chart-2: var(--royal-gold);
+  --chart-3: var(--jade-green);
+  --chart-4: var(--porcelain-white);
+  --chart-5: var(--ink-black-light);
+  
+  /* Sidebar */
+  --sidebar: var(--ink-black);
+  --sidebar-foreground: var(--porcelain-white);
+  --sidebar-primary: var(--royal-gold);
+  --sidebar-primary-foreground: var(--ink-black);
+  --sidebar-accent: var(--imperial-red);
+  --sidebar-accent-foreground: var(--porcelain-white);
+  --sidebar-border: var(--royal-gold);
+  --sidebar-ring: var(--royal-gold);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --font-serif: 'Noto Serif SC', 'Georgia', serif;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Custom theme colors */
+  --color-imperial-red: var(--imperial-red);
+  --color-imperial-red-light: var(--imperial-red-light);
+  --color-imperial-red-dark: var(--imperial-red-dark);
+  --color-royal-gold: var(--royal-gold);
+  --color-royal-gold-light: var(--royal-gold-light);
+  --color-royal-gold-dark: var(--royal-gold-dark);
+  --color-jade-green: var(--jade-green);
+  --color-jade-green-light: var(--jade-green-light);
+  --color-jade-green-dark: var(--jade-green-dark);
+  --color-ink-black: var(--ink-black);
+  --color-ink-black-light: var(--ink-black-light);
+  --color-porcelain-white: var(--porcelain-white);
+  --color-porcelain-white-dark: var(--porcelain-white-dark);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ink-black-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--royal-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--royal-gold-light);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--royal-gold);
+  color: var(--ink-black);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px var(--royal-gold));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px var(--royal-gold));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeInUp 0.8s ease 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeInUp 0.8s ease 0.4s forwards;
+  opacity: 0;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeInUp 0.8s ease 0.6s forwards;
+  opacity: 0;
+}
+
+.animate-glow {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
